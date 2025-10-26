@@ -1,0 +1,88 @@
+# Vivado project generated files (safe to ignore)
+*.log
+*.jou
+*.str
+*.cache
+*.data
+*.webtalk
+*.xsim*
+*.runs/
+*.ip_user_files/
+*.hw/
+*.sim/
+*.temp/
+*.backup/
+*.sysdef
+*.wdb
+*.ltx
+*.svf
+*.dcp
+*.rpt
+*.tcl.history
+
+# Vivado project autosave or recover files
+*.crash
+*.recover
+*.restore
+
+# Vivado-generated directories
+*/vivado/.Xil/
+*/vivado/.cache/
+*/vivado/.webtalk/
+*/vivado/.runs/
+*/vivado/*.jou
+*/vivado/*.log
+*/vivado/*.str
+*/vivado/*.sim
+
+# Simulation generated files
+*.vcd
+*.vpd
+*.fsdb
+*.wlf
+*.mem
+*.hex
+
+# General binary/object files (from C/ASM)
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.out
+*.axf
+
+# Executable files
+*.exe
+*.run
+*.app
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Build files
+build/
+output/
+*.log
+*.tmp
+
+# Makefiles artifacts
+*.d
+*.dep
+*.a
+
+# # Optional: ignore PDFs/word (unless you want them in Git)
+# *.pdf
+# *.doc
+# *.docx
+
+# Ignore system files
+Thumbs.db
+ehthumbs.db
+
