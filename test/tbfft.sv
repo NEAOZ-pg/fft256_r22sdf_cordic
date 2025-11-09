@@ -19,20 +19,16 @@ module tb_fft256();
     reg [31 : 0] addra;
     reg [31 : 0] douta;
 
-    reg [15: 0] vTwiddleLayer0Real[256];
-    reg [15: 0] vTwiddleLayer0Imag[256];
+    reg [15: 0] vTwiddleLayer0Factors[65];
     reg [15: 0] outShiftLayer0;
 
-    reg [11: 0] vTwiddleLayer1Real[64];
-    reg [11: 0] vTwiddleLayer1Imag[64];
+    reg [11: 0] vTwiddleLayer1Factors[17];
     reg [11: 0] outShiftLayer1;
 
-    reg [7: 0] vTwiddleLayer2Real[16];
-    reg [7: 0] vTwiddleLayer2Imag[16];
+    reg [7: 0] vTwiddleLayer2Factors[5];
     reg [7: 0] outShiftLayer2;
 
-    reg [0: 0] vTwiddleLayer3Real[4];
-    reg [0: 0] vTwiddleLayer3Imag[4];
+    reg [0: 0] vTwiddleLayer3Factors[2];
     reg [0: 0] outShiftLayer3;
 
     reg outData;
@@ -62,20 +58,16 @@ module tb_fft256();
         .inDataImag(inDataImag),
         .isStart(isStart),
 
-        .vTwiddleLayer0Real(vTwiddleLayer0Real),
-        .vTwiddleLayer0Imag(vTwiddleLayer0Imag),
+        .vTwiddleLayer0Factors(vTwiddleLayer0Factors),
         .outShiftLayer0(outShiftLayer0),
 
-        .vTwiddleLayer1Real(vTwiddleLayer1Real),
-        .vTwiddleLayer1Imag(vTwiddleLayer1Imag),
+        .vTwiddleLayer1Factors(vTwiddleLayer1Factors),
         .outShiftLayer1(outShiftLayer1),
 
-        .vTwiddleLayer2Real(vTwiddleLayer2Real),
-        .vTwiddleLayer2Imag(vTwiddleLayer2Imag),
+        .vTwiddleLayer2Factors(vTwiddleLayer2Factors),
         .outShiftLayer2(outShiftLayer2),
 
-        .vTwiddleLayer3Real(vTwiddleLayer3Real),
-        .vTwiddleLayer3Imag(vTwiddleLayer3Imag),
+        .vTwiddleLayer3Factors(vTwiddleLayer3Factors),
         .outShiftLayer3(outShiftLayer3),
 
         .outData(outData)
@@ -91,48 +83,24 @@ module tb_fft256();
         isStart <= 'd0;
         # CLK_PERIOD
         addra <= 'd4;
-        for (int i = 0; i < 256; i++) begin
+        for (int i = 0; i < 65; i++) begin
             # CLK_PERIOD
-            vTwiddleLayer0Real[i] <= douta;
+            vTwiddleLayer0Factors[i] <= douta;
             addra <= addra + 4;
         end
-        for (int i = 0; i < 256; i++) begin
+        for (int i = 0; i < 17; i++) begin
             # CLK_PERIOD
-            vTwiddleLayer0Imag[i] <= douta;
+            vTwiddleLayer1Factors[i] <= douta;
             addra <= addra + 4;
         end
-        for (int i = 0; i < 64; i++) begin
+        for (int i = 0; i < 5; i++) begin
             # CLK_PERIOD
-            vTwiddleLayer1Real[i] <= douta;
+            vTwiddleLayer2Factors[i] <= douta;
             addra <= addra + 4;
         end
-        for (int i = 0; i < 64; i++) begin
+        for (int i = 0; i < 2; i++) begin
             # CLK_PERIOD
-            vTwiddleLayer1Imag[i] <= douta;
-            addra <= addra + 4;
-        end
-            # CLK_PERIOD
-        for (int i = 0; i < 16; i++) begin
-            # CLK_PERIOD
-            vTwiddleLayer2Real[i] <= douta;
-            addra <= addra + 4;
-        end
-            # CLK_PERIOD
-        for (int i = 0; i < 16; i++) begin
-            # CLK_PERIOD
-            vTwiddleLayer2Imag[i] <= douta;
-            addra <= addra + 4;
-        end
-            # CLK_PERIOD
-        for (int i = 0; i < 4; i++) begin
-            # CLK_PERIOD
-            vTwiddleLayer3Real[i] <= douta;
-            addra <= addra + 4;
-        end
-            # CLK_PERIOD
-        for (int i = 0; i < 4; i++) begin
-            # CLK_PERIOD
-            vTwiddleLayer3Imag[i] <= douta;
+            vTwiddleLayer3Factors[i] <= douta;
             addra <= addra + 4;
         end
         # 100
@@ -144,13 +112,51 @@ module tb_fft256();
             isStart <= (i==255);
         end
 
-        for (int j = 0; j < 4; j++) begin
-            for (int i = 0; i < 256; i++) begin
-                inDataReal <= i * 8;
-                inDataImag <= 0;
-                # CLK_PERIOD
-                isStart <= (i==255);
-            end
+        // 1
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= i * 8;
+            inDataImag <= 0;
+            # CLK_PERIOD
+            isStart <= (i==255);
+        end
+
+        // 2
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= 256 * 16 - i * 16;
+            inDataImag <= 0;
+            # CLK_PERIOD
+            isStart <= (i==255);
+        end
+
+        // 3
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= -256 * 7 + i * 32;
+            inDataImag <= 0;
+            # CLK_PERIOD
+            isStart <= (i==255);
+        end
+
+        // 4
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= -63 * 29 + i * 32;
+            inDataImag <= 88 * 14 - i * 11;
+            # CLK_PERIOD
+            isStart <= (i==255);
+        end
+
+        // 5
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= -219 + i * 25;
+            inDataImag <= 325 - i * 19;
+            # CLK_PERIOD
+            isStart <= (i==255);
+        end
+
+        for (int i = 0; i < 256; i++) begin
+            inDataReal <= 0;
+            inDataImag <= 0;
+            # CLK_PERIOD
+            isStart <= (i==255);
         end
 
     end
