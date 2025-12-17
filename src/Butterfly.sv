@@ -257,10 +257,10 @@ module Butterfly #(
     end
 
     always_comb begin
-        if (isInValid) begin
+        // if (isInValid) begin
             outReal = outRealShift;
             outImag = outImagShift;
-        end
+        // end
     end
 
 endmodule
@@ -450,10 +450,10 @@ module ButterflyLastLayer #(
     end
 
     always_comb begin
-        if (isInValid) begin
+        // if (isInValid) begin
             outReal = outRealShift;
             outImag = outImagShift;
-        end
+        // end
     end
 
 endmodule

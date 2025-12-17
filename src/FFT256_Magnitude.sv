@@ -71,6 +71,11 @@ module FFT256_Magnitude #(
 
     parameter Q_CORDIC = 8;
     parameter CORDIC_INWIDTH = OUTWIDTH-Q_CORDIC;
+    logic [OUTWIDTH-1: 0] outDataRealAbs;
+    logic [OUTWIDTH-1: 0] outDataImagAbs;
+    assign outDataRealAbs = (outDataReal[OUTWIDTH-1]) ? ~outDataReal+1 : outDataReal;
+    assign outDataImagAbs = (outDataImag[OUTWIDTH-1]) ? ~outDataImag+1 : outDataImag;
+
     Cordic_Sqrt # (
         .ITERATION (16),
         .WIDTH (CORDIC_INWIDTH),
@@ -78,9 +83,8 @@ module FFT256_Magnitude #(
     ) u_Cordic_Sqrt (
         .clk (clk),
         .isInValid (isInValid),
-        .inX ({{4{outDataReal[OUTWIDTH-1]}}, outDataReal[OUTWIDTH-1: OUTWIDTH-CORDIC_INWIDTH+4]}), // signExtend first!
-        .inY ({{4{outDataImag[OUTWIDTH-1]}}, outDataImag[OUTWIDTH-1: OUTWIDTH-CORDIC_INWIDTH+4]}),
-
+        .inX ({{4{0}}, outDataRealAbs[OUTWIDTH-1: OUTWIDTH-CORDIC_INWIDTH+4]}), // signExtend first!
+        .inY ({{4{0}}, outDataImagAbs[OUTWIDTH-1: OUTWIDTH-CORDIC_INWIDTH+4]}),
         .isOutValid (isOutValid),
         .outX (outX),
         .outY (outY)

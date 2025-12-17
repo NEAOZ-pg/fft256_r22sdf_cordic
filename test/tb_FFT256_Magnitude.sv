@@ -53,6 +53,12 @@ module tb_FFT256_Magnitude();
         .outDataImag(outDataImag)
     );
 
+// logic [15: 0] inputA[256];
+
+// initial begin
+//         $readmemh("", inputA);
+// end
+
     initial begin
         reset <= 'd1;
         addra <= 'd0;
@@ -79,6 +85,24 @@ module tb_FFT256_Magnitude();
         inIndex <= -1;
 
         reset <= 'd0;
+
+        for (int i = 0; i < 256; i++) begin
+            # CLK_PERIOD
+            inDataReal <= 0;
+            inDataImag <= 0;
+            isInValid <= 'd1;
+            inIndex <= inIndex + 1;
+        end
+
+        // for (int i = 0; i < 256; i++) begin
+        //     # CLK_PERIOD
+        //     inDataReal <= inputA[i];
+        //     inDataImag <= 0;
+        //     isInValid <= 'd1;
+        //     inIndex <= inIndex + 1;
+        // end
+
+
         for (int i = 0; i < 256; i++) begin
             # CLK_PERIOD
             inDataReal <= 0;
@@ -90,6 +114,18 @@ module tb_FFT256_Magnitude();
             # (CLK_PERIOD*3)
             isInValid <= 'd0;
         end
+
+        // for (int i = 0; i < 256; i++) begin
+        //     # CLK_PERIOD
+        //     inDataReal <= inputA[i];
+        //     inDataImag <= 0;
+        //     isInValid <= 'd1;
+        //     inIndex <= inIndex + 1;
+        //     # (CLK_PERIOD)
+        //     isInValid <= 'd0;
+        //     # (CLK_PERIOD*3)
+        //     isInValid <= 'd0;
+        // end
 
         // 1
         for (int i = 0; i < 256; i++) begin
